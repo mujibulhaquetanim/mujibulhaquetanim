@@ -8,33 +8,19 @@ systems and AI agents, mostly in TypeScript.
 **Email:** [info@mujibulhaquetanim.dev](mailto:info@mujibulhaquetanim.dev)<br>
 **LinkedIn:** [in/mujibulhaquetanim](https://www.linkedin.com/in/mujibulhaquetanim/)
 
-## Now
+## Current work
 
-I'm at [MeshEver](https://meshever.com) building [Zasmate](https://zasmate.com), an AI agent that
+At [MeshEver](https://meshever.com) I build [Zasmate](https://zasmate.com), an AI agent that
 answers customer messages for businesses on WhatsApp, Messenger, Instagram, web chat, email,
 Telegram and SMS. It replies in Bangla, Banglish or English from each business's own catalogue.
 
-My part of it:
+My contributions:
 
 - Tenant isolation with PostgreSQL row-level security, plus a startup check that fails if the
   database connection could bypass it.
 - The RAG agent (pgvector plus keyword search), which hands the conversation to a person when it
   isn't confident and always hands over refunds and other sensitive requests.
 - Meta Graph API webhooks for messages and replies to Facebook comments.
-
-## Writing
-
-Write-ups of bugs I hit while building Zasmate:
-
-- [One connection string turned off our tenant isolation](https://mujibulhaquetanim.dev/writing/postgres-rls-connection-role).
-  Another tenant's workspace showed up on the dashboard with no error anywhere, and the cause
-  was one word in `DATABASE_URL`.
-- [When retrieval fails, the AI agent should stop talking](https://mujibulhaquetanim.dev/writing/rag-failures-look-empty).
-  An embeddings outage got the agent posting made-up prices, and a separator row quietly
-  switched off human handoff.
-- [Connecting Zasmate to Meta: five times everything worked and nothing happened](https://mujibulhaquetanim.dev/writing/zasmate-meta-integration).
-  Every step of the Facebook and Instagram integration reported success, and the feature still
-  did nothing.
 
 ## Experience
 
@@ -77,9 +63,9 @@ B.Sc. in Computer Science and Engineering, Port City International University (2
 - E-commerce demand forecasting compared across machine learning models, with explainable AI
 - Gender prediction of Bengali names with ensembles and BERT (B.Sc. research)
 
-## Consistency
+## GitHub activity
 
-I've pushed code every day since 1 January 2024.
+Daily commits since 1 January 2024.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=mujibulhaquetanim&theme=dark&hide_border=true&border_radius=6" />
