@@ -52,6 +52,7 @@ const nextConfig: NextConfig = {
       { source: "/work-updates", destination: "/", permanent: true },
       { source: "/coming-soon", destination: "/work", permanent: true },
       { source: "/work/tinder-clone", destination: "/work/social-matchmaking", permanent: true },
+      { source: "/work/yumdispatch", destination: "/work", permanent: true },
     ];
   },
 };
