@@ -206,6 +206,14 @@ export const codeSamples = [
 // Bento home showcase tabs: AI SaaS through e-commerce to business systems.
 export const showcase = ["zasmate", "shopmart", "aatbaazar", "pharmacms"];
 
+// Old /work/<slug> addresses: a renamed project points at its new page, a removed one at /work.
+// src/proxy.ts redirects these. A next.config redirect for /work/* never runs on Netlify,
+// because the proxy runs first and sends unknown slugs to the 404.
+export const movedProjects = new Map([
+  ["tinder-clone", "/work/social-matchmaking"],
+  ["yumdispatch", "/work"],
+]);
+
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
 }
