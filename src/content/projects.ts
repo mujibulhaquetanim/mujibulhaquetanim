@@ -4,9 +4,9 @@ import zasmate from "../../public/projects/zasmate.png";
 import shopmart from "../../public/projects/shopmart.png";
 import pharma from "../../public/projects/pharma.png";
 import aatbazar from "../../public/projects/aatbazar.png";
+import shakilPortfolio from "../../public/projects/shakil-portfolio.webp";
 import vanillaAmazon from "../../public/projects/VanillaAmazon.webp";
 import scrollfeed from "../../public/projects/instafeed.webp";
-import yumDispatch from "../../public/projects/YumDispatch.webp";
 import tinderClone from "../../public/projects/tinderClone.webp";
 
 export type Project = {
@@ -99,6 +99,29 @@ export const projects: Project[] = [
     live: "https://aat-baazar.mujibulhaquetanim.dev/",
   },
   {
+    slug: "shafiul-azam-shakil",
+    title: "Shafiul Azam Shakil",
+    kind: "Personal site run from Payload CMS",
+    summary:
+      "Personal site for an ed-tech specialist, where the non-technical owner edits everything in Payload CMS.",
+    description:
+      "Personal site for a skills development and ed-tech specialist, built with Next.js and Payload CMS. The owner isn't a developer, so everything is editable in the Payload admin: page copy, projects, experience, recommendations, videos and media. The blog has two formats: long articles with a reading time, and short social-style posts under Thoughts. Both are written in Payload's rich-text editor. Visitors can book a meeting on Google Meet, Zoom or Cal.com. When booking is closed, the page sends them to the contact form. Field and training videos are grouped by category. Contact messages are delivered through Resend from the site's own domain, and a honeypot filters spam. Micro-animations run across the interface.",
+    stack: [
+      "Next.js",
+      "Payload CMS",
+      "Resend",
+      "Custom domain email",
+      "Cal.com",
+      "Google Meet",
+      "Zoom",
+      "Micro-animations",
+    ],
+    image: shakilPortfolio,
+    imageAlt: "Shafiul Azam Shakil's site: hero with his name, role and photo",
+    imagePosition: "top",
+    live: "https://shafiulazamshakil.com/",
+  },
+  {
     slug: "pharmacms",
     title: "PharmaCMS",
     kind: "Pharmacy management",
@@ -139,20 +162,6 @@ export const projects: Project[] = [
     image: scrollfeed,
     imageAlt: "ScrollFeed scrolling through a social feed",
     imagePosition: "top",
-  },
-  {
-    slug: "yumdispatch",
-    title: "YumDispatch",
-    kind: "Food delivery interface",
-    summary:
-      "Mobile-first food ordering for the Bangladeshi market, from menu browsing to dispatch.",
-    description:
-      "Mobile-first food delivery interface for the Bangladeshi market, with restaurant and menu browsing, a cart, and an order dispatch flow.",
-    stack: ["React", "Tailwind CSS", "Context API", "Netlify"],
-    image: yumDispatch,
-    imageAlt: "YumDispatch restaurant menu",
-    imagePosition: "top",
-    live: "https://yumdispatchbd.netlify.app/",
   },
 ];
 
@@ -196,6 +205,14 @@ export const codeSamples = [
 
 // Bento home showcase tabs: AI SaaS through e-commerce to business systems.
 export const showcase = ["zasmate", "shopmart", "aatbaazar", "pharmacms"];
+
+// Old /work/<slug> addresses: a renamed project points at its new page, a removed one at /work.
+// src/proxy.ts redirects these. A next.config redirect for /work/* never runs on Netlify,
+// because the proxy runs first and sends unknown slugs to the 404.
+export const movedProjects = new Map([
+  ["tinder-clone", "/work/social-matchmaking"],
+  ["yumdispatch", "/work"],
+]);
 
 export function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);

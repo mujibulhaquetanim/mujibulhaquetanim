@@ -51,7 +51,8 @@ const nextConfig: NextConfig = {
       { source: "/blogs", destination: "/writing", permanent: true },
       { source: "/work-updates", destination: "/", permanent: true },
       { source: "/coming-soon", destination: "/work", permanent: true },
-      { source: "/work/tinder-clone", destination: "/work/social-matchmaking", permanent: true },
+      // Old /work/<slug> addresses are redirected in src/proxy.ts (movedProjects in
+      // src/content/projects.ts): on Netlify the proxy runs first, so they can't go here.
     ];
   },
 };

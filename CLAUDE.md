@@ -30,7 +30,9 @@ profile README.
 - `src/app/`: routes. `/`, `/work`, `/work/[slug]`, `/about`, `/writing`, plus sitemap, robots, OG image.
 - `src/proxy.ts` decides before rendering: unknown `/work/*` and `/writing/*` slugs, and
   `/recommendations` while it is switched off, rewrite to the static 404; url-only posts
-  get a 307. The slug pages read `params`, so they sit inside `loading.tsx` Suspense
+  get a 307; old project slugs (`movedProjects` in `projects.ts`) get a 308. On Netlify the
+  proxy runs before `next.config.ts` redirects, so a redirect for a `/work/*` or
+  `/writing/*` address only works from the proxy. The slug pages read `params`, so they sit inside `loading.tsx` Suspense
   boundaries (needed for instant client navigation); a `notFound()` or `redirect()` there
   would come after streaming starts (a 500 on Netlify), so keep those decisions in the proxy.
 - `src/components/`: `message-trace.tsx` is the interactive hero; `section.tsx` holds the shared section layout.
@@ -49,7 +51,8 @@ profile README.
   no IPv6 route, connections to that API (in Germany) failed at random. Loaded by
   `src/instrumentation.ts` (running server) and by `github.ts` (build workers skip
   instrumentation).
-- `next.config.ts` redirects old Vite URLs (`/projects`, `/blogs`, `/tech-stack`, ...). It also
+- `next.config.ts` redirects old Vite URLs (`/projects`, `/blogs`, `/tech-stack`, ...) outside
+  the proxy's paths. It also
   turns off Turbopack's persistent dev and build caches: they served a stale `globals.css`,
   so CSS changes silently went missing (Netlify keeps `.next/cache` between deploys).
 
