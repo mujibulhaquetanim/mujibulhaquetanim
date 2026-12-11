@@ -43,7 +43,7 @@ export default async function OpengraphImage() {
             <img src={avatarSrc} width={96} height={96} alt="" style={{ borderRadius: 999, border: "3px solid #f8fafc" }} />
             <div style={{ display: "flex", flexDirection: "column" }}>
               <div style={{ fontSize: 34, fontWeight: 700 }}>{site.name}</div>
-              <div style={{ fontSize: 26, color: "#4ade80" }}>{site.role} at MeshEver</div>
+              <div style={{ fontSize: 26, color: "#4ade80" }}>{`${site.role} at MeshEver`}</div>
             </div>
           </div>
           <div style={{ fontSize: 64, fontWeight: 800, lineHeight: 1.08, letterSpacing: -2, maxWidth: 1000 }}>
