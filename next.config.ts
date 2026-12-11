@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
     // here are small; fresh output is worth the extra seconds.
     turbopackFileSystemCacheForDev: false,
     turbopackFileSystemCacheForBuild: false,
+    // Upgrade reminders in `next dev` and `next build` flag published security advisories.
+    agentUpgrade: "security",
   },
   // Netlify's COMMIT_REF, baked in at build so GET /api/notify can say which commit is live.
   env: { BUILD_COMMIT: process.env.COMMIT_REF ?? "local" },
