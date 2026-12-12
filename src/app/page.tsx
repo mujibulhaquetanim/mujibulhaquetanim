@@ -49,13 +49,14 @@ function StandardHome() {
             className="text-[clamp(2rem,4.1vw,3.3rem)] font-extrabold leading-[1.08] tracking-[-0.04em]"
           />
           <p className="hero-in mt-6 max-w-[56ch] text-lg text-ink-2 [--delay:1300ms]">
-            I&apos;m Tanim, a full-stack AI engineer at{" "}
+            I&apos;m Tanim, a backend-focused AI engineer at{" "}
             <a href={site.employer.url} className="link text-ink" target="_blank" rel="noopener noreferrer">
               MeshEver
             </a>{" "}
-            in Chattogram, Bangladesh. Right now I&apos;m building Zasmate, which answers
-            customer messages for businesses on seven channels. The trace shows how one of
-            those replies gets made.
+            in Chattogram, Bangladesh. I work on databases, queues, webhooks and the AI that
+            sits on top. Right now I&apos;m building Zasmate, which answers customer
+            messages for businesses on seven channels. The trace shows how one of those replies
+            gets made.
           </p>
           <div className="hero-in mt-8 flex flex-wrap gap-3 [--delay:1500ms]">
             <a href={`mailto:${site.email}`} className="btn btn-solid">
@@ -66,7 +67,7 @@ function StandardHome() {
             </a>
           </div>
           <p className="hero-in mt-5 text-[0.9375rem] text-ink-2 [--delay:1650ms]">
-            Open to new roles, remote or on-site.
+            Open to backend and AI engineering roles, remote or on-site.
           </p>
         </div>
         <div className="hero-in lg:col-span-5 [--delay:900ms] lg:[--hx:48px] lg:[--hy:0px]">
@@ -95,7 +96,7 @@ function StandardHome() {
             <p className="mt-3 text-[0.9375rem]">{featured.stack.join(", ")}</p>
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[0.9375rem] font-medium">
               <Link href={`/work/${featured.slug}`} className="link">
-                Read about Zasmate
+                Read the Zasmate case study
               </Link>
               {featured.live && (
                 <a href={featured.live} className="link" target="_blank" rel="noopener noreferrer">
@@ -114,7 +115,7 @@ function StandardHome() {
           ))}
         </ul>
         <Link href="/work" className="link mt-6 inline-block font-medium">
-          See all {projects.length} projects and code samples
+          See all projects and code samples
         </Link>
       </Section>
 

@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
-    "How Mujibul Haque Tanim works: backend architecture, real-time systems, AI workflows and cloud delivery, plus education and research.",
+    "How Mujibul Haque Tanim works: backend architecture, real-time systems, production AI and cloud delivery, plus education and research.",
   path: "/about",
 });
 
@@ -17,12 +17,13 @@ export default function AboutPage() {
     <>
       <PageIntro title="I like the parts of software that have to keep working.">
         <p>
-          I design and ship production software end to end: multi-tenant backends, real-time
-          features, AI workflows, and the interface on top. I care most about security,
-          performance, and code the next person can change without fear.
+          I design and run the backend of production software: multi-tenant data, queues and
+          webhooks, real-time features and AI agents, plus the interface on top when a product
+          needs one. I care most about security, reliability, and code the next person can
+          change without fear.
         </p>
         <p className="mt-4">
-          I&apos;m based in {site.location} and work as a full-stack AI engineer at{" "}
+          I&apos;m based in {site.location} and work as a backend-focused AI engineer at{" "}
           <a href={site.employer.url} className="link text-ink" target="_blank" rel="noopener noreferrer">
             {site.employer.name}
           </a>

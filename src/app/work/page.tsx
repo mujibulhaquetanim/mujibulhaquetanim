@@ -16,12 +16,14 @@ export default function WorkPage() {
     <>
       <PageIntro title="Work">
         <p>
-          Products I&apos;ve built, from multi-tenant SaaS to storefronts written without a
-          framework. Each one links to a short write-up with the stack and where to see it.
+          Products I&apos;ve built, from a multi-tenant AI SaaS to real-time video and
+          marketplaces. Each one links to a short write-up with the stack and where to see it.
+          They&apos;re a selection from 20+ projects delivered since 2023: full builds,
+          backend, database and frontend features on larger codebases, and bug fixing.
         </p>
       </PageIntro>
 
-      <Section id="projects" title="Projects" intro={`${projects.length} projects, most recent first.`}>
+      <Section id="projects" title="Projects" intro="Most recent first.">
         <ul className="border-t border-line">
           {projects.map((project) => (
             <li key={project.slug}>

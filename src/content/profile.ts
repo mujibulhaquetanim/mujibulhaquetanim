@@ -5,7 +5,7 @@ export const experience = [
     year: "2026",
     title: "Full-Stack AI Engineer, MeshEver",
     detail:
-      "Building Zasmate, a multi-tenant AI SaaS that answers customers for businesses across seven channels in Bangla, Banglish and English. Enforced tenant isolation with PostgreSQL row-level security, with a startup check that fails if the connection could bypass it. Built the RAG agent (pgvector plus keyword search) that hands off to a person when it isn't confident, and the Meta Graph API webhooks for messages and comment replies.",
+      "Building Zasmate, a multi-tenant AI SaaS that answers customers for businesses across seven channels in Bangla, Banglish and English. Enforced tenant isolation with PostgreSQL row-level security, with a startup check that fails if the connection could bypass it. Built the RAG agent (pgvector plus keyword search) that hands off to a person when it isn't confident, webhook processing that never answers the same event twice, and the Meta Graph API integration for messages and comment replies.",
     current: true,
   },
   {
@@ -23,7 +23,7 @@ export const experience = [
     year: "2024",
     title: "Freelance full-stack development",
     detail:
-      "Built backends, frontends and database schemas for clients, with a focus on authentication, real-time APIs and performance tuning.",
+      "Client work across full builds, features on larger codebases (backend, database or frontend) and bug fixing, with a focus on authentication, real-time APIs and performance tuning.",
   },
   {
     year: "2023",
@@ -54,19 +54,19 @@ export const research = [
 export const focusAreas = [
   {
     title: "Backend architecture",
-    text: "Secure APIs, modular services, and multi-tenant data isolation with PostgreSQL row-level security.",
+    text: "Secure APIs and modular NestJS services, queues and idempotent webhooks, and multi-tenant data isolation with PostgreSQL row-level security.",
   },
   {
     title: "Real-time systems",
-    text: "WebRTC, Socket.io, Kafka and Redis for low-latency messaging, live calls and video streaming.",
+    text: "WebRTC, Socket.io, NATS and Redis for live calls, low-latency messaging and video streaming.",
   },
   {
-    title: "AI workflows",
-    text: "LangGraph, MCP servers, the OpenAI SDK and n8n for agents, retrieval-augmented generation and automation.",
+    title: "Production AI",
+    text: "RAG agents with LangGraph and MCP that answer from a business's own data, cite their sources, and hand off to a person when they aren't sure.",
   },
   {
     title: "Cloud delivery",
-    text: "AWS, Docker, GitHub Actions and monitoring so releases are small, frequent and boring.",
+    text: "AWS, Docker and GitHub Actions for releases, with structured logs and OpenTelemetry tracing to see what production is doing.",
   },
 ];
 
@@ -79,23 +79,23 @@ export const principles = [
 export const toolbox = [
   {
     group: "Backend",
-    items: ["TypeScript", "NestJS", "Node.js", "Fastify", "GraphQL", "Go", "Python", "Zod"],
+    items: ["TypeScript", "Node.js", "NestJS", "Fastify", "GraphQL", "Zod", "Python", "Go"],
   },
   {
-    group: "Real-time",
-    items: ["WebRTC", "Socket.io", "NATS", "RabbitMQ", "Kafka", "Redis", "FFmpeg", "HLS"],
+    group: "Real-time and messaging",
+    items: ["WebRTC", "Socket.io", "NATS", "BullMQ", "Redis", "RabbitMQ", "Kafka", "FFmpeg", "HLS"],
   },
   {
     group: "AI",
-    items: ["LangGraph", "LangChain", "MCP", "OpenAI SDK", "A2A", "n8n"],
+    items: ["LangGraph", "LangChain", "MCP", "OpenAI SDK", "Gemini API", "A2A", "n8n"],
   },
   {
     group: "Data",
-    items: ["PostgreSQL", "Drizzle", "MongoDB", "Neo4j", "Redis", "Qdrant", "Pandas"],
+    items: ["PostgreSQL", "pgvector", "Prisma", "Drizzle", "Redis", "MongoDB", "Neo4j", "Qdrant"],
   },
   {
-    group: "Delivery",
-    items: ["AWS", "Docker", "Terraform", "GitHub Actions", "Cloudflare", "NGINX", "Linux"],
+    group: "Delivery and observability",
+    items: ["AWS", "Docker", "Terraform", "GitHub Actions", "OpenTelemetry", "Prometheus", "Cloudflare", "NGINX", "Linux"],
   },
   {
     group: "Frontend",
@@ -110,14 +110,9 @@ export const toolbox = [
 // Bento theme tiles. Same facts as above, in the short form the original tile grid used.
 export const stats = [
   { to: 3, suffix: "+", label: "Years of experience" },
-  { to: 20, suffix: "+", label: "Projects shipped since 2023" },
+  { to: 20, suffix: "+", label: "Projects delivered since 2023" },
   { to: 45, suffix: "%", label: "Backend throughput gain" },
-  {
-    to: 60,
-    suffix: "+",
-    label: "Typing speed (WPM)",
-    href: "https://monkeytype.com/profile/mujibtanim",
-  },
+  { to: 50, suffix: "%", label: "Backend latency cut" },
 ];
 
 export const milestones = [
@@ -127,4 +122,4 @@ export const milestones = [
   { year: "2023", title: "Freelance full-stack", detail: "B.Sc. in CSE, real-time client systems" },
 ];
 
-export const coreStack = ["TypeScript", "NestJS", "Next.js", "PostgreSQL", "WebRTC", "AWS", "LangGraph", "Docker"];
+export const coreStack = ["TypeScript", "Node.js", "NestJS", "PostgreSQL", "Redis", "LangGraph", "Next.js", "AWS"];

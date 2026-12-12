@@ -93,9 +93,9 @@ export function BentoHome() {
             </div>
 
             <p className="max-w-[62ch] text-sm leading-relaxed text-slate-300 sm:text-base lg:text-xs xl:text-sm 2xl:text-base">
-              <b className="font-semibold text-white">{site.role}</b> building production web applications with
-              TypeScript, Node.js, and Next.js. I work across backend services, real-time systems, and AI features
-              such as agents and RAG, from API design to deployment.
+              <b className="font-semibold text-white">{site.role}</b>. I build the services behind
+              production SaaS: multi-tenant PostgreSQL, queues and webhooks, real-time systems, and AI agents that hand
+              off to a person when they aren&apos;t sure.
             </p>
 
             <p className="text-sm text-slate-300 lg:text-xs xl:text-sm">
