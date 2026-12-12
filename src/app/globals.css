@@ -805,6 +805,20 @@ html:not([data-theme="bento"]) .only-bento-layout,
   }
 }
 
+/* Tech stack tile: the icon's name, above it. Positioned by TechTile. */
+@layer components {
+  .tech-tip {
+    translate: -50% calc(-100% - 6px);
+    animation: tech-tip-in 160ms var(--ease-out-quint) both;
+  }
+}
+@keyframes tech-tip-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
 .chip-in {
   animation: chip-in 480ms var(--ease-out-quint) both;
 }

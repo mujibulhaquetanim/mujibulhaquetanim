@@ -12,8 +12,8 @@ export function SiteFooter() {
             Have a role or a project in mind?
           </h2>
           <p className="mt-3 max-w-[52ch] text-ink-2">
-            Email is the fastest way to reach me. I&apos;m in {site.location}, and
-            happy to work with teams in other time zones.
+            I&apos;m in {site.location}, and happy to work with teams in other time
+            zones.
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <a href={`mailto:${site.email}`} className="btn btn-solid">

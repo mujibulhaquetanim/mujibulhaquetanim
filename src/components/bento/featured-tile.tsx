@@ -155,7 +155,7 @@ export function FeaturedTile() {
             />
           ))}
         </span>
-        All {projects.length} projects
+        All projects
         <LuArrowRight aria-hidden className="size-3.5 transition-transform duration-300 ease-out-quint group-hover/all:translate-x-1" />
       </Link>
     </article>

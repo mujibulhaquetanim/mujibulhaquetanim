@@ -3,7 +3,7 @@ const githubAvatar = "https://avatars.githubusercontent.com/u/70325279?v=4";
 export const site = {
   name: "Mujibul Haque Tanim",
   shortName: "Tanim",
-  role: "Full-Stack AI Engineer",
+  role: "Backend-focused AI Engineer",
   url: "https://mujibulhaquetanim.dev",
   email: "info@mujibulhaquetanim.dev",
   location: "Chattogram, Bangladesh",
@@ -11,7 +11,7 @@ export const site = {
   resume: "/Mujibulhaquetanim-resume.pdf",
   githubUser: "mujibulhaquetanim",
   description:
-    "Full-Stack AI Engineer at MeshEver building multi-tenant backends, real-time systems and AI agents with TypeScript, NestJS, Next.js and PostgreSQL.",
+    "Backend-focused AI Engineer at MeshEver building multi-tenant SaaS, real-time systems and AI agents with TypeScript, NestJS, PostgreSQL and Next.js.",
   employer: { name: "MeshEver", url: "https://meshever.com" },
   // GitHub photo; also the source of the favicon files in src/app.
   avatar: githubAvatar,

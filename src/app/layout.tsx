@@ -64,7 +64,9 @@ export const metadata: Metadata = {
   keywords: [
     site.name,
     site.shortName,
+    "Backend-focused AI Engineer",
     "Full-Stack AI Engineer",
+    "Backend engineer Bangladesh",
     "Full-stack developer Bangladesh",
     "NestJS developer",
     "Next.js developer",

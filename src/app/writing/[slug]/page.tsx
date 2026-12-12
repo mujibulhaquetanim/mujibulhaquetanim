@@ -103,7 +103,7 @@ function Article({ post, body }: { post: Post; body: NonNullable<Post["body"]> }
 
       <footer className="mt-16 max-w-[68ch] border-t border-line pt-6 text-ink-2">
         <p>
-          Written by {site.name}, {site.role.toLowerCase()} at {site.employer.name}. Questions or a
+          Written by {site.name}, {site.role} at {site.employer.name}. Questions or a
           different take? Email me at{" "}
           <a href={`mailto:${site.email}`} className="link text-ink">
             {site.email}
