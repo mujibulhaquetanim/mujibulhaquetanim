@@ -14,6 +14,23 @@ At [MeshEver](https://meshever.com) I build [Zasmate](https://zasmate.com), an A
 answers customer messages for businesses on WhatsApp, Messenger, Instagram, web chat, email,
 Telegram and SMS. It replies in Bangla, Banglish or English from each business's own catalogue.
 
+How a message is handled, from webhook to reply:
+
+```mermaid
+flowchart LR
+  A["Channel webhook"] --> B["Signature check"]
+  B --> C{"Event id already<br>claimed in Redis?"}
+  C -- yes --> X["Dropped"]
+  C -- no --> D["BullMQ queue"]
+  D --> E{"Tenant resolved?"}
+  E -- no --> Q["Quarantined"]
+  E -- yes --> F["Plan limits and<br>policy engine"]
+  F --> G["LangGraph agent searches<br>the tenant's data under RLS"]
+  G --> H{"Confident and<br>not sensitive?"}
+  H -- yes --> I["Reply through the channel<br>adapter, plus an audit entry"]
+  H -- no --> J["Handed to a person"]
+```
+
 My contributions:
 
 - Tenant isolation with PostgreSQL row-level security, plus a startup check that fails if the
@@ -24,15 +41,34 @@ My contributions:
   Redis, failed jobs retry on BullMQ, and a message the AI can't answer is handed to a person.
 - Meta Graph API webhooks for messages and replies to Facebook comments.
 
-The [case study](https://mujibulhaquetanim.dev/work/zasmate) walks through the message flow, the
-design decisions and what happens when each part fails.
+<details>
+<summary>What happens when each part fails</summary>
+
+- **Meta delivers the same webhook twice:** the second delivery finds its event id claimed and
+  is dropped. If Redis doesn't answer within a second, the delivery fails and Meta retries it
+  later, because a lost dedupe would answer the customer twice.
+- **The model provider is down:** calls retry with backoff. A job that still fails after five
+  attempts goes to the dead-letter queue, and the customer is told a person will reply. That
+  step runs no model, so it works when the model is what's down.
+- **The embeddings service is down:** retrieval reports a failure instead of an empty result,
+  and the reply is held for a person instead of drafted without the knowledge base.
+- **The model cites a passage it wasn't given:** citations are checked against the passages
+  actually provided, and a wrong one is logged as a hallucination signal.
+- **The database role could bypass row-level security:** the startup check fails instead of
+  logging a warning and serving requests.
+
+</details>
+
+The [case study](https://mujibulhaquetanim.dev/work/zasmate) walks through the design decisions
+in full.
 
 ## Experience
 
 - **2026 to now: Full-Stack AI Engineer, MeshEver.** Building Zasmate, described above.
 - **2025: Full-Stack Developer, 3Zero Digital.** Designed a worker pool with batched writes
   that raised backend throughput by 45% and cut latency in half. Shipped agentic RAG on MCP
-  servers for support triage, which cut support tickets by about 25%.
+  servers for support triage, which cut support tickets by about 25%, and added structured
+  logging, tracing and rate limiting.
 - **2023 to 2024: Freelance.** Client work across full builds, features on larger codebases
   (backend, database or frontend) and bug fixing, mostly authentication, real-time APIs and
   performance tuning.
@@ -53,11 +89,22 @@ and [Frontend-Functionalities](https://github.com/mujibulhaquetanim/Frontend-Fun
 
 ## Stack
 
-**Every day:** TypeScript, Node.js, NestJS, PostgreSQL, Redis, BullMQ, Next.js, React, Docker, AWS<br>
-**Real-time and messaging:** WebRTC, Socket.io, NATS, RabbitMQ, Kafka<br>
-**AI:** LangGraph, LangChain, MCP, OpenAI SDK, pgvector, n8n<br>
-**Also worked with:** Go, Python, FastAPI, GraphQL, gRPC, tRPC, MongoDB, Neo4j, Drizzle, NGINX,
-Terraform, Kubernetes, Grafana, Tailwind CSS
+| Area | Tools |
+| --- | --- |
+| Every day | TypeScript, Node.js, NestJS, PostgreSQL, Redis, BullMQ, LangGraph, Next.js, Docker, AWS |
+| Backend | Fastify, GraphQL, gRPC, tRPC, Zod, Python, FastAPI, Go |
+| Real-time and messaging | WebRTC, Socket.io, NATS, RabbitMQ, Kafka, FFmpeg, HLS |
+| AI | LangChain, MCP, A2A, OpenAI SDK, Gemini API, pgvector, Qdrant, n8n |
+| Data | Prisma, Drizzle, MongoDB, Neo4j |
+| Auth and access | OAuth, JWT, RBAC, ABAC, CASL, Better Auth, Passport |
+| Delivery and observability | GitHub Actions, Terraform, Kubernetes, NGINX, Cloudflare, OpenTelemetry, Prometheus, Grafana, Linux |
+| Frontend | React, React Native, TanStack Query, Redux, Tailwind CSS, shadcn/ui |
+
+## How I work
+
+- Model the domain before the database.
+- Make the secure option the default one.
+- Ship small changes often, and watch them in production.
 
 ## Research
 
