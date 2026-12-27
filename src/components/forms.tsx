@@ -8,10 +8,9 @@ const idle: FormState = { status: "idle", message: "" };
 const field =
   "w-full rounded-md border border-line bg-paper px-3 py-2 text-ink placeholder:text-ink-2/70 focus:border-accent focus:outline-none";
 
-// Hidden from people, tempting to bots. Filled in means the submission is dropped.
+// honeypot
 function BotTraps() {
-  // When the form became usable, read by the server to reject instant submissions. Set
-  // after mount: reading the clock while rendering would differ between server and client.
+  // set after mount, Date.now() during render breaks hydration
   const startedAt = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (startedAt.current) startedAt.current.value = String(Date.now());

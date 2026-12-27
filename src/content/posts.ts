@@ -2,7 +2,6 @@ import { ragFailuresLookEmpty } from "@/content/articles/rag-failures-look-empty
 import { rlsConnectionRole } from "@/content/articles/rls-connection-role";
 import { zasmateMetaIntegration } from "@/content/articles/zasmate-meta-integration";
 
-/** Article content. `code` spans and blocks keep their text exactly; inline `backticks` render as code. */
 export type Block =
   | { type: "p"; text: string }
   | { type: "h2"; text: string }
@@ -16,15 +15,11 @@ export type Post = {
   topics: string[];
   readMinutes: number;
   status: "draft" | "published";
-  /** ISO date the article went up. */
   date?: string;
-  /** The article itself, for posts published on this site. */
   body?: Block[];
-  /** Where a published article lives, for posts published elsewhere. */
   url?: string;
 };
 
-// Published articles first (written from real Zasmate troubleshooting logs), then drafts.
 export const posts: Post[] = [
   zasmateMetaIntegration,
   ragFailuresLookEmpty,

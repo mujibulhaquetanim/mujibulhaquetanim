@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { AnimatedHeading } from "@/components/animated-heading";
 
-// Section name and a one-line purpose sit in a narrow left column; content takes the rest.
 export function Section({
   id,
   title,

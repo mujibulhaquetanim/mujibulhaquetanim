@@ -5,7 +5,6 @@ import { THEMES, setTheme, useTheme } from "@/lib/theme";
 
 const EXPLORED_KEY = "theme-explored";
 
-// Whether the visitor has tried another theme yet; the ping invites them until they have.
 const exploredListeners = new Set<() => void>();
 function subscribeExplored(onChange: () => void) {
   exploredListeners.add(onChange);
@@ -18,19 +17,17 @@ function getExplored() {
     return true;
   }
 }
-// The server renders no ping, so it only appears after hydration.
 const getExploredOnServer = () => true;
 
 function markExplored() {
   try {
     localStorage.setItem(EXPLORED_KEY, "1");
   } catch {
-    // Storage blocked: the ping just stays.
+    // storage blocked
   }
   exploredListeners.forEach((fn) => fn());
 }
 
-// One button that cycles Bento → Paper → Terminal → Kinetic, labelled like a shell setting.
 export function ThemeSwitcher() {
   const theme = useTheme();
   const explored = useSyncExternalStore(subscribeExplored, getExplored, getExploredOnServer);
@@ -58,7 +55,6 @@ export function ThemeSwitcher() {
           <span className="relative inline-flex size-full rounded-full bg-accent" />
         </span>
       )}
-      {/* One dot per theme; the current one is filled. */}
       <span aria-hidden className="flex gap-1">
         {THEMES.map((t) => (
           <span
@@ -68,7 +64,6 @@ export function ThemeSwitcher() {
         ))}
       </span>
       <span className="hidden sm:inline">
-        {/* Rendered after hydration; the server doesn't know the visitor's theme. */}
         {theme ? current.label.toLowerCase() : "theme"}
       </span>
     </button>

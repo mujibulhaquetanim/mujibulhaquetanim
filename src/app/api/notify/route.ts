@@ -3,8 +3,7 @@ import { posts } from "@/content/posts";
 import { site } from "@/content/site";
 import { emailConfig, emailHtml, escapeHtml, resend } from "@/lib/email";
 
-// Articles older than this are never announced, so a lost broadcast history can't
-// email every subscriber about the whole archive.
+// Guards against emailing the whole archive if the broadcast history is lost.
 const MAX_AGE_DAYS = 14;
 
 const broadcastName = (slug: string) => `New article: ${slug}`;
@@ -17,17 +16,11 @@ function authorized(request: Request) {
   return given.length === expected.length && timingSafeEqual(given, expected);
 }
 
-// Which commit is live. The notify workflow waits for its own commit before announcing.
 export function GET() {
   return Response.json({ commit: process.env.BUILD_COMMIT });
 }
 
-/*
-  Announces new articles to confirmed subscribers. Called by .github/workflows/notify-subscribers.yml
-  once a push to main is live, and safe to call any number of times: an
-  article whose broadcast already exists in Resend is skipped. Resend queues the actual
-  sending, respects its rate limits and adds the unsubscribe link.
-*/
+// Safe to call repeatedly, articles with an existing broadcast are skipped.
 export async function POST(request: Request) {
   if (!authorized(request)) return Response.json({ error: "unauthorized" }, { status: 401 });
   const client = resend();

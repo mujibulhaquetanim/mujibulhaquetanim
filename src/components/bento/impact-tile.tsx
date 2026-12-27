@@ -7,7 +7,6 @@ export function ImpactTile() {
       <h2 className="text-base font-bold leading-tight text-white xl:text-lg">By the numbers</h2>
       <ul className="grid flex-1 grid-cols-2 gap-2">
         {stats.map(({ to, suffix, label }) => (
-          // Label on top, figure anchored to the bottom, so a tall cell reads as one block.
           <li
             key={label}
             className="flex h-full flex-col justify-between gap-3 rounded-xl border border-white/[0.06] bg-black/15 px-3 py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-[background-color,border-color] duration-300 ease-out-quint hover:border-white/15 hover:bg-black/25 xl:py-3"

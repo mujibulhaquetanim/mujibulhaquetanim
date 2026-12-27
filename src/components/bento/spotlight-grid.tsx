@@ -2,7 +2,6 @@
 
 import type { PointerEvent, ReactNode } from "react";
 
-// Feeds the .spotlight glow: track the cursor relative to whichever tile it is over.
 function trackSpotlight(e: PointerEvent<HTMLElement>) {
   if (e.pointerType !== "mouse") return;
   const tile = (e.target as HTMLElement).closest<HTMLElement>(".tile");

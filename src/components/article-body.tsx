@@ -1,7 +1,6 @@
 import { Fragment } from "react";
 import type { Block } from "@/content/posts";
 
-// Inline `backticks` become <code>; everything else is plain text.
 function Inline({ text }: { text: string }) {
   return text.split("`").map((part, i) =>
     i % 2 ? (
@@ -16,7 +15,6 @@ function Inline({ text }: { text: string }) {
 
 export function ArticleBody({ blocks }: { blocks: Block[] }) {
   return (
-    // No ligatures in code: JetBrains Mono would draw `===` as one glyph.
     <div className="article max-w-[68ch] text-[1.0625rem] leading-relaxed [&_code]:[font-variant-ligatures:none]">
       {blocks.map((block, i) => {
         switch (block.type) {

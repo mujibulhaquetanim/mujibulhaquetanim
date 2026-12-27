@@ -10,7 +10,6 @@ export const metadata: Metadata = pageMetadata({
   path: "/recommendations",
 });
 
-// Switched on and off from the CMS; while off, the page doesn't exist.
 export default function RecommendationsPage() {
   if (!recommendations.enabled) notFound();
 

@@ -35,7 +35,7 @@ export function ContactTile() {
       await navigator.clipboard.writeText(site.email);
       setCopied(true);
     } catch {
-      // Clipboard can be blocked; fall back to the mail client.
+      // clipboard blocked
       window.location.href = `mailto:${site.email}`;
     }
   }

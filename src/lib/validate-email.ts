@@ -1,14 +1,9 @@
 import "server-only";
 import { resolveMx } from "node:dns/promises";
 
-// Practical address shape: one @, a dotted domain, no spaces. RFC 5321 caps the length at 254.
 const SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-/*
-  Checks that an address is well formed and that its domain accepts mail (has MX records),
-  so typos like gmial.com are caught before anything is sent. A DNS timeout counts as
-  "can't tell" and lets the address through: double opt-in is the real proof.
-*/
+// A DNS timeout lets the address through, double opt-in catches the rest.
 export async function checkEmail(raw: string): Promise<{ ok: true; email: string } | { ok: false; reason: string }> {
   const email = raw.trim().toLowerCase();
   if (!email || email.length > 254 || !SHAPE.test(email)) {

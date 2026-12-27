@@ -2,7 +2,6 @@ import { getActivity } from "@/lib/github";
 import { site } from "@/content/site";
 import { formatDate } from "@/lib/format-date";
 
-// Contribution levels 0-4, coloured by .gh-day in globals.css.
 const level = (n: number) => Math.min(Math.max(n, 0), 4);
 
 export async function GithubActivity() {
@@ -22,7 +21,6 @@ export async function GithubActivity() {
   }
 
   const { weeks, totalLastYear, streak } = activity;
-  // Only mention the streak once it's long enough to mean something.
   const showStreak = streak.days >= 7 && streak.since;
 
   return (

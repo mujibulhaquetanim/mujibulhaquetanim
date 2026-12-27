@@ -4,7 +4,6 @@ import { projects } from "@/content/projects";
 import { recommendations } from "@/content/recommendations";
 import { site } from "@/content/site";
 
-// Content ships with each deploy, so the build time is the last change.
 const lastModified = new Date();
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -22,7 +21,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
     images: [new URL(p.image.src, site.url).href],
   }));
-  // Only finished articles; draft pages are noindex placeholders.
   const articles = posts
     .filter((p) => p.body)
     .map((p) => ({

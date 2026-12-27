@@ -2,7 +2,6 @@ import Link from "next/link";
 import { AnimatedHeading } from "@/components/animated-heading";
 import { posts } from "@/content/posts";
 
-// An article address that doesn't exist: point to the ones that do.
 export default function PostNotFound() {
   return (
     <div className="mx-auto max-w-[1180px] px-5 pt-20 sm:px-8 lg:pt-32">

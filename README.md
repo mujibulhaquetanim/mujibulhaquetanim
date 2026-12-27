@@ -1,6 +1,6 @@
 # Mujibul Haque Tanim
 
-**Backend-focused AI engineer** in Chattogram, Bangladesh. I build multi-tenant backends, real-time
+Backend-focused AI engineer in Chattogram, Bangladesh. I build multi-tenant backends, real-time
 systems and AI agents, mostly in TypeScript.
 
 [Portfolio](https://mujibulhaquetanim.dev) |
@@ -10,14 +10,13 @@ systems and AI agents, mostly in TypeScript.
 
 ## What I do
 
-- **Backend architecture:** modular NestJS services, queues, idempotent webhooks, and tenant
-  isolation with PostgreSQL row-level security.
-- **Real-time systems:** live calls, low-latency messaging and video streaming with WebRTC,
-  Socket.io, NATS and Redis.
-- **Production AI:** RAG agents with LangGraph and MCP that cite their sources and hand off to a
-  person when they aren't sure.
-- **Cloud delivery:** releases on AWS with Docker and GitHub Actions, monitored through structured
-  logs and OpenTelemetry tracing.
+Most of my work is NestJS and PostgreSQL: modular services, queues, idempotent webhooks and tenant
+isolation with row-level security. I also build live calls, messaging and video streaming with
+WebRTC, Socket.io, NATS and Redis.
+
+On the AI side I build RAG agents with LangGraph and MCP that cite their sources and hand off to a
+person when they aren't sure. I deploy to AWS with Docker and GitHub Actions, and use structured
+logs and OpenTelemetry for monitoring.
 
 ## Experience
 

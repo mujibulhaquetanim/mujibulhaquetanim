@@ -17,7 +17,7 @@ export function CopyEmail() {
       await navigator.clipboard.writeText(site.email);
       setCopied(true);
     } catch {
-      // Clipboard is blocked in some contexts; open the mail client instead.
+      // clipboard blocked
       window.location.href = `mailto:${site.email}`;
     }
   }

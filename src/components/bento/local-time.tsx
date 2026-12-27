@@ -7,7 +7,6 @@ import { useMinute } from "@/lib/use-minute";
 const timeFormat = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", timeZone: site.timeZone });
 const hourFormat = new Intl.DateTimeFormat("en-US", { hour: "numeric", hourCycle: "h23", timeZone: site.timeZone });
 
-// Location plus a live local clock, so remote teams can see the time-zone overlap.
 export function LocalTime() {
   const now = useMinute();
   const hour = now ? Number(hourFormat.format(now)) : 12;

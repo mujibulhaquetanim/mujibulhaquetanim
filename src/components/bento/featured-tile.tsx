@@ -19,13 +19,11 @@ const fade = {
 
 const tabId = (slug: string) => `showcase-tab-${slug}`;
 
-// Tabbed showcase: the featured product first, then client work across the range.
 export function FeaturedTile() {
   const [index, setIndex] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const project = items[index];
 
-  // Arrow keys move between tabs, as the ARIA tab pattern expects.
   function onKeyDown(e: KeyboardEvent) {
     const step = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!step) return;
@@ -118,7 +116,6 @@ export function FeaturedTile() {
         </div>
       </div>
 
-      {/* Product shot: tilted in 3D at rest, straightens on hover. */}
       <div
         aria-hidden
         className="relative mx-4 mb-4 [perspective:1000px] sm:absolute sm:inset-y-0 sm:right-[-14%] sm:m-0 sm:flex sm:w-[60%] sm:items-center"
@@ -130,7 +127,7 @@ export function FeaturedTile() {
               <Image
                 src={project.image}
                 alt={project.imageAlt}
-                // The largest thing on the default home screen (its LCP), so it isn't lazy.
+                // LCP image, don't lazy load
                 loading="eager"
                 sizes="(min-width: 1024px) 420px, 100vw"
                 className="block aspect-[1280/760] w-full bg-white object-cover object-left-top"

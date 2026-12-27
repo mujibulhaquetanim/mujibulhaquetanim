@@ -30,7 +30,6 @@ export async function generateMetadata({ params }: PageProps<"/work/[slug]">): P
   });
 }
 
-// Project and breadcrumb structured data, so results can show the trail and the work's author.
 function projectJsonLd(project: Project) {
   const url = `${site.url}/work/${project.slug}`;
   return {

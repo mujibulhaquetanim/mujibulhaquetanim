@@ -8,7 +8,6 @@ export default function manifest(): MetadataRoute.Manifest {
     description: site.description,
     start_url: "/",
     display: "standalone",
-    // The default (Bento) theme's page colour.
     background_color: "#2d3e5d",
     theme_color: "#2d3e5d",
     icons: [
