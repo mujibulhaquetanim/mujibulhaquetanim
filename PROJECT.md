@@ -44,5 +44,3 @@ For the CMS locally, run `npx decap-server` alongside `pnpm dev`.
 - `src/components/`: UI, including the bento home layout and the theme switcher
 - `src/lib/`: SEO helpers, theme config and the GitHub data fetch
 - `public/admin/`: the Decap CMS config
-
-`CLAUDE.md` has the detailed notes on architecture and design rules.
