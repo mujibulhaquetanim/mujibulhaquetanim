@@ -12,13 +12,9 @@ const NOT_SET_UP: FormState = {
   status: "error",
   message: `Email isn't set up on this site yet. Write to me directly at ${site.email}.`,
 };
-// Shown to anything that trips the bot checks. Deliberately looks like success.
+// bots get the success message too
 const QUIET_OK: FormState = { status: "ok", message: "Thanks. Check your inbox." };
 
-/*
-  Subscribe, step 1: nothing is stored yet. We only send a confirmation link; the address
-  joins the list when its owner clicks it (double opt-in), which proves it is real and theirs.
-*/
 export async function subscribe(_: FormState, form: FormData): Promise<FormState> {
   if (form.get("website") || filledTooFast(form.get("startedAt"))) return QUIET_OK;
   if (await rateLimited("subscribe", 5, 3_600_000)) {
@@ -53,7 +49,6 @@ export async function subscribe(_: FormState, form: FormData): Promise<FormState
   return { status: "ok", message: `Almost done. I sent a confirmation link to ${checked.email}.` };
 }
 
-// Subscribe, step 2: the link was clicked and the button pressed, so the address is real.
 export async function confirmSubscription(token: string): Promise<FormState> {
   const email = readToken(token, "subscribe");
   if (!email) {
@@ -64,7 +59,6 @@ export async function confirmSubscription(token: string): Promise<FormState> {
 
   const existing = await client.contacts.get({ email });
   if (existing.data) {
-    // Someone who unsubscribed and came back: switch them on and make sure they're in the list.
     await client.contacts.update({ email, unsubscribed: false });
     await client.contacts.segments.add({ email, segmentId: emailConfig.segmentId });
   } else {

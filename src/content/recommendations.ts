@@ -1,10 +1,6 @@
 import data from "@/content/recommendations.json";
 
-/*
-  Recommendations are edited in the CMS at /admin (Decap, see public/admin/config.yml),
-  which commits recommendations.json. `enabled` shows or hides the whole page and its
-  nav link. Only add real recommendations, quoted as written.
-*/
+// Edited from /admin, see public/admin/config.yml
 type Recommendation = {
   name: string;
   role: string;

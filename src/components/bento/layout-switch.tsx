@@ -3,11 +3,8 @@
 import type { ReactNode } from "react";
 import { useTheme } from "@/lib/theme";
 
-/*
-  The Bento theme has its own home layout. Both layouts are server-rendered (the server
-  doesn't know the visitor's theme) and CSS shows the right one before first paint.
-  After hydration the hidden one unmounts, and switching themes mounts the other.
-*/
+// Both home layouts are server-rendered and CSS picks one before paint.
+// The hidden one unmounts after hydration.
 export function LayoutSwitch({ bento, standard }: { bento: ReactNode; standard: ReactNode }) {
   const theme = useTheme();
   return (
@@ -20,13 +17,7 @@ export function LayoutSwitch({ bento, standard }: { bento: ReactNode; standard: 
 
 export type HeadingTag = "h1" | "h2" | "h3";
 
-/*
-  Crawlers that read the raw HTML see both home layouts, so headings in the standard one
-  would compete with the bento ones (two h1s, the same project title twice). Until the
-  theme is known, a standard-layout heading is a div marked data-heading, which
-  globals.css styles like the real tag; after hydration it becomes the heading. The
-  bento layout, the default and what search engines render, keeps its real headings.
-*/
+// Renders a div until the theme is known, so the raw HTML doesn't have two h1s.
 export function useLayoutHeadingTag(tag: HeadingTag) {
   const theme = useTheme();
   return theme === null ? { Tag: "div" as const, marker: tag } : { Tag: tag, marker: undefined };

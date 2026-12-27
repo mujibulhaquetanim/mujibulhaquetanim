@@ -14,7 +14,7 @@ type Scenario = {
     | { kind: "handoff"; text: string; gloss: string };
 };
 
-// Illustrative only: the shop, order number and price are made up.
+// made-up example data
 const SCENARIOS: Record<"question" | "refund", Scenario> = {
   question: {
     label: "Product question",
@@ -56,14 +56,13 @@ const SCENARIOS: Record<"question" | "refund", Scenario> = {
   },
 };
 
-// Slow enough to read each stage before the next one lights up.
 const STEP_MS = 1000;
 
 export function MessageTrace() {
   const reduceMotion = useHydratedReducedMotion();
   const [scenarioKey, setScenarioKey] = useState<keyof typeof SCENARIOS>("question");
   const [run, setRun] = useState(0);
-  // -1 = message just arrived; steps.length = finished.
+  // -1 = message arrived, steps.length = done
   const [progress, setProgress] = useState(-1);
 
   const scenario = SCENARIOS[scenarioKey];
@@ -121,7 +120,6 @@ export function MessageTrace() {
         ))}
       </div>
 
-      {/* Incoming customer message */}
       <AnimatePresence mode="wait" initial={false}>
         <motion.div
           key={`${scenarioKey}-${run}-in`}
@@ -138,7 +136,6 @@ export function MessageTrace() {
         </motion.div>
       </AnimatePresence>
 
-      {/* The pipeline: each stage lights up as the message reaches it */}
       <ol className="mt-4 space-y-0">
         {scenario.steps.map((step, i) => {
           const state = i < shown ? "done" : i === shown ? "active" : "pending";
@@ -187,7 +184,6 @@ export function MessageTrace() {
         })}
       </ol>
 
-      {/* Outcome: an automatic reply, or a handoff to a person */}
       <div className="mt-4 min-h-[5.5rem]" aria-live="polite">
         <AnimatePresence>
           {finished && (

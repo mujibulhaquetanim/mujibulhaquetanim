@@ -14,7 +14,6 @@ export default function ConfirmPage() {
         Confirm your subscription
       </h1>
       <div className="mt-6 max-w-[56ch] text-lg text-ink-2">
-        {/* The token is in the URL, so it's read on the client; the page itself stays static. */}
         <Suspense fallback={<p>Checking your link…</p>}>
           <ConfirmSubscription />
         </Suspense>

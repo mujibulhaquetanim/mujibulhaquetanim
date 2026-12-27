@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { recommendations } from "@/content/recommendations";
 import { site } from "@/content/site";
 
-// `wide` links only show from the sm breakpoint; phones reach them from the footer.
+// `wide` links are hidden on phones
 const links = [
   { href: "/work", label: "Work" },
   { href: "/about", label: "About" },

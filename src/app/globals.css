@@ -1,17 +1,7 @@
 @import "tailwindcss";
 
-/* Desktop-width but short windows (1366x768, 1536x864, a browser window on a 1080p screen): compacts the one-screen bento. */
 @custom-variant short (@media (min-width: 1024px) and (max-height: 980px));
 
-/*
-  Four themes, chosen by data-theme on <html> (set before paint by the boot script):
-    bento    — the default: the original slate tile grid, with its own home layout
-    paper    — editorial print: serif headings, italic section titles, no motion
-    terminal — green phosphor, prompts, typed headings, faint scanlines
-    kinetic  — award-site motion: display type, word-rise headings, blend cursor,
-               magnetic buttons, velocity marquee, grain and a scroll progress line
-  Every theme defines the same tokens; components only ever use the tokens.
-*/
 :root,
 [data-theme="paper"] {
   --paper: #edf0ee;
@@ -21,7 +11,6 @@
   --line: #cdd4d0;
   --accent: #2443d6;
   --marigold: #e9a825;
-  /* Marigold dark enough for small text on paper (4.8:1). */
   --marigold-ink: #8a5a00;
   color-scheme: light;
 }
@@ -50,9 +39,6 @@
   color-scheme: dark;
 }
 
-/* The original slate bento site, kept as a theme. Its blue-grey is tuned a little cooler and
-   richer than Tailwind's slate-700 (oklch hue 262, chroma ~0.06), with lighter glass tiles
-   in the same hue on top. */
 [data-theme="bento"] {
   --paper: #2d3e5d;
   --paper-2: #384969;
@@ -82,7 +68,7 @@
 }
 
 @layer base {
-/* The page colour lives on <html> only, so the theme backdrop can sit behind <body> content. */
+/* on html so the backdrop can sit behind body */
 html {
   background: var(--paper);
   -webkit-tap-highlight-color: transparent;
@@ -119,14 +105,12 @@ p {
 }
 }
 
-/* Cross-fade between themes when the browser supports view transitions. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 320ms;
 }
 
 @layer components {
-  /* Inline text links: underline that thickens on hover, never a colour-only cue. */
   .link {
     text-decoration-line: underline;
     text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
@@ -176,7 +160,6 @@ p {
     box-shadow: inset 0 0 0 1px var(--ink);
   }
 
-  /* Block cursor used by typed headings in the terminal theme. */
   .caret {
     display: inline-block;
     width: 0.55em;
@@ -187,7 +170,6 @@ p {
     animation: caret-blink 1.05s steps(1) infinite;
   }
 
-  /* Fixed layer for theme atmosphere; empty in paper. */
   .theme-fx {
     position: fixed;
     inset: 0;
@@ -196,12 +178,9 @@ p {
   }
 }
 
-/* ── Paper: editorial ─────────────────────────────────── */
+/* paper */
 
-/* Serif display headings over a monospace body, like a printed technical journal.
-   Display sizes only: Instrument Serif's spacing breaks down around 20px, so small
-   headings (list titles, project names) stay in bold mono.
-   Unlayered on purpose: it replaces the mono weights and tracking set by utilities. */
+/* Unlayered so it overrides the weight and tracking utilities. */
 [data-theme="paper"] :is(h1, [data-heading="h1"], .section-title, .article h2) {
   font-family: var(--font-instrument), Georgia, serif;
   font-weight: 400;
@@ -219,7 +198,6 @@ p {
   font-size: 2.1rem;
 }
 
-/* Profile photo, per theme. Paper: a round, printed grey portrait, colour on hover. */
 .profile-photo {
   transition:
     filter 400ms var(--ease-out-quint),
@@ -235,24 +213,21 @@ p {
 [data-theme="paper"] .profile-photo:hover {
   filter: none;
 }
-/* Terminal: a square, phosphor-tinted ID shot. */
 [data-theme="terminal"] .profile-photo {
   border-radius: 3px;
   filter: grayscale(1) sepia(1) hue-rotate(75deg) saturate(2.4) brightness(0.9);
 }
-/* Kinetic: tilts and grows when hovered. */
 [data-theme="kinetic"] .profile-photo:hover {
   transform: rotate(-8deg) scale(1.12);
 }
 
-/* ── Terminal ─────────────────────────────────────────── */
+/* terminal */
 
 [data-theme="terminal"] .section-title::before {
   content: "> ";
   color: var(--accent);
 }
 
-/* Links highlight like a terminal selection. */
 [data-theme="terminal"] .link:hover {
   background: var(--accent);
   color: var(--paper);
@@ -278,7 +253,6 @@ p {
   text-shadow: 0 0 18px color-mix(in srgb, var(--accent) 25%, transparent);
 }
 
-/* Elements that only make sense in one theme, such as the shell prompt above the hero. */
 .only-terminal {
   display: none;
 }
@@ -286,7 +260,7 @@ p {
   display: block;
 }
 
-/* ── Kinetic ──────────────────────────────────────────── */
+/* kinetic */
 
 [data-theme="kinetic"] .theme-fx {
   display: block;
@@ -300,7 +274,6 @@ p {
   animation: drift 26s ease-in-out infinite alternate;
 }
 
-/* Wide, heavy display type for every heading and the marquee. */
 [data-theme="kinetic"] :is(h1, h2, h3, [data-heading]),
 .marquee-band {
   font-family: var(--font-syne), var(--font-jetbrains), sans-serif;
@@ -312,7 +285,6 @@ p {
   -webkit-text-stroke: 1.5px var(--ink);
 }
 
-/* Heading words rise out of a mask; fill-mode backwards so hover can take over afterwards. */
 .word-mask {
   display: inline-block;
   overflow: hidden;
@@ -338,9 +310,7 @@ p {
   }
 }
 
-/* Section titles are display type here, sized to their column rather than the viewport:
-   Syne ExtraBold is wide, and a long single word ("Experience" is ~8.8em) can't wrap,
-   so 10.5% of the column keeps every word inside it with room before the content. */
+/* "Experience" can't wrap, 10.5% of the column keeps it inside. */
 [data-theme="kinetic"] section > header:has(.section-title) {
   container-type: inline-size;
 }
@@ -350,7 +320,6 @@ p {
   line-height: 1.05;
 }
 
-/* Pill buttons; the solid one is lime and turns to ink on hover. */
 [data-theme="kinetic"] .btn {
   border-radius: 9999px;
   padding: 0.75rem 1.3rem;
@@ -362,8 +331,6 @@ p {
   background: var(--ink);
 }
 
-/* Ring cursor from KineticFx: inverts whatever is under it and swells over clickables.
-   Layered like other component classes, so utilities on the element still win. */
 @layer components {
 .kinetic-cursor {
   position: fixed;
@@ -390,7 +357,6 @@ p {
   margin: -36px 0 0 -36px;
   background: #fff;
 }
-/* Over a card that opens a page: a solid lime disc that says so. */
 .kinetic-cursor::after {
   content: "Open";
   position: absolute;
@@ -419,7 +385,6 @@ p {
 }
 }
 
-/* Magnetic targets ease back when released (KineticFx sets `translate`). */
 [data-theme="kinetic"] :is(header a, header button) {
   transition:
     translate 350ms var(--ease-out-quint),
@@ -435,7 +400,6 @@ p {
     transform 120ms ease;
 }
 
-/* Project rows: the title slides and lights up, and a lime line draws along the bottom. */
 [data-theme="kinetic"] .group h3 {
   transition:
     color 500ms var(--ease-out-quint),
@@ -463,7 +427,6 @@ p {
   transform: scaleX(1);
 }
 
-/* Film grain over everything; it only jitters when motion is allowed (see below). */
 [data-theme="kinetic"] body::after {
   content: "";
   position: fixed;
@@ -487,18 +450,12 @@ p {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Animated headings stay hidden until hydrated (see AnimatedHeading). */
   [data-theme="terminal"] [data-heading-visual]:not([data-ready]),
   [data-theme="kinetic"] [data-heading-visual]:not([data-ready]) {
     visibility: hidden;
   }
 
-  /*
-    Hero entrance around the rising headline: the photo first, the trace card from the
-    side, then the copy below the headline in order. Each .hero-in sets its own --delay
-    (and --hx/--hy for the direction). Pure CSS from first paint, not tied to hydration,
-    so the photo and buttons never wait on JavaScript (or vanish if a script fails).
-  */
+  /* CSS only so it doesn't wait for JS */
   [data-theme="kinetic"] .hero-in {
     animation: hero-in 1300ms var(--ease-out-quint) var(--delay, 0ms) backwards;
   }
@@ -506,13 +463,10 @@ p {
     animation-name: photo-in;
   }
 
-  /* Scroll reveals (.reveal) are played by KineticFx; without JavaScript nothing is hidden. */
-
   [data-theme="kinetic"] body::after {
     animation: grain 1.6s steps(4) infinite;
   }
 
-  /* Reading progress line across the top of the page. */
   @supports (animation-timeline: scroll()) {
     [data-theme="kinetic"] body::before {
       content: "";
@@ -584,19 +538,15 @@ p {
   }
 }
 
-/* ── Bento ────────────────────────────────────────────── */
+/* bento */
 
-/* The home page renders both layouts on the server; this picks one before first paint. */
 html:not([data-theme="bento"]) .only-bento-layout,
 [data-theme="bento"] .not-bento-layout {
   display: none;
 }
 
-/* The bento home hides the footer and widens the header from its own stylesheet
-   (BentoHomeStyles), not a body:has() rule here: pages hidden by <Activity> stay in the
-   DOM, so a :has() rule would leak onto the next page. */
+/* footer and header rules for the bento home are in BentoHomeStyles */
 
-/* Layered so tracking and font utilities on the tiles still win. */
 @layer base {
   [data-theme="bento"] body {
     font-family: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
@@ -607,12 +557,10 @@ html:not([data-theme="bento"]) .only-bento-layout,
   }
 }
 
-/* Other pages tune heading tracking for JetBrains Mono, which is far too tight for Bricolage. */
 [data-theme="bento"] :is(h1, h2, h3):not([data-bento-home] *) {
   letter-spacing: -0.01em;
 }
 
-/* A faint sky glow from the top left and an indigo one from the bottom right, behind every bento page. */
 [data-theme="bento"] .theme-fx {
   display: block;
   z-index: -1;
@@ -621,9 +569,6 @@ html:not([data-theme="bento"]) .only-bento-layout,
     radial-gradient(50% 45% at 100% 105%, rgba(129, 140, 248, 0.16), transparent 70%);
 }
 
-/* Project rows on inner pages pick up the tile surface when hovered or focused. It sits
-   on a pseudo-element so the row's straight divider stays put; isolation keeps its
-   z-index inside the row. Hover only where hover is real, so a tap doesn't leave it lit. */
 [data-theme="bento"] .project-row {
   position: relative;
   isolation: isolate;
@@ -649,8 +594,6 @@ html:not([data-theme="bento"]) .only-bento-layout,
 }
 
 @layer components {
-/* Bento surface: lighter glass over the slate ground, lit along its top edge.
-   Quiet by default; .tile-link adds the hover response. */
 .tile {
   position: relative;
   border-radius: 1.25rem;
@@ -683,8 +626,6 @@ html:not([data-theme="bento"]) .only-bento-layout,
   }
 }
 
-/* Cursor-following glow on tiles inside .spotlight; --mx/--my come from SpotlightGrid.
-   ::after washes the surface, ::before lights the border where the cursor is. */
 .spotlight .tile::after,
 .spotlight .tile::before {
   content: "";
@@ -714,11 +655,7 @@ html:not([data-theme="bento"]) .only-bento-layout,
   }
 }
 
-/*
-  Contribution calendar cells: one short class each, since a calendar has ~370 of them
-  and every attribute is repeated in the HTML and again in React's payload.
-  .gh-cell: the bento tile's GitHub-green scale; .gh-day: the other themes' accent scale.
-*/
+/* Short class names, there are ~370 cells per calendar. */
 .gh-cell {
   width: var(--cell);
   height: var(--cell);
@@ -745,7 +682,6 @@ html:not([data-theme="bento"]) .only-bento-layout,
 .gh-day[data-l="3"] { background: color-mix(in oklab, var(--accent) 80%, transparent); }
 .gh-day[data-l="4"] { background: var(--accent); }
 
-/* Signature press: a hard offset shadow that swings left to right on hover. */
 .btn-press {
   display: inline-flex;
   align-items: center;
@@ -755,7 +691,6 @@ html:not([data-theme="bento"]) .only-bento-layout,
   background: rgba(255, 255, 255, 0.15);
   font-weight: 600;
   color: #fff;
-  /* The offset shadow is a cut into the surface, so it's the ground colour. */
   --press-shadow: #2d3e5d;
   box-shadow: -6px 6px 0 var(--press-shadow);
   transition:
@@ -782,7 +717,6 @@ html:not([data-theme="bento"]) .only-bento-layout,
 }
 }
 
-/* Tiles enter with a short stagger; delay is set inline per tile. */
 .bento-in {
   animation: bento-in 620ms var(--ease-out-quint) both;
 }
@@ -805,7 +739,6 @@ html:not([data-theme="bento"]) .only-bento-layout,
   }
 }
 
-/* Tech stack tile: the icon's name, above it. Positioned by TechTile. */
 @layer components {
   .tech-tip {
     translate: -50% calc(-100% - 6px);
@@ -841,7 +774,6 @@ html:not([data-theme="bento"]) .only-bento-layout,
   }
 }
 
-/* Career path: the rail draws down, then each milestone slides in after its --delay. */
 .rail-in {
   animation: rail-in 900ms var(--ease-out-quint) 300ms both;
 }
@@ -890,7 +822,7 @@ html:not([data-theme="bento"]) .only-bento-layout,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  /* A marquee reduced to one iteration would jump; hold it still instead. */
+  /* one iteration would jump */
   .marquee-track {
     animation: none !important;
   }

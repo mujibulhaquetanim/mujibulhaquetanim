@@ -7,9 +7,8 @@ export const alt = `${site.name}, ${site.role}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-// Drawn in the default (Bento) theme: slate tile on a slate page, with the avatar.
 export default async function OpengraphImage() {
-  // Read from disk rather than fetching the GitHub avatar, so the build never waits on the network.
+  // read from disk so the build doesn't need the network
   const avatar = await readFile(join(process.cwd(), "src/app/apple-icon.png"));
   const avatarSrc = `data:image/png;base64,${avatar.toString("base64")}`;
 

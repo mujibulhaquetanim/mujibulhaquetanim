@@ -34,15 +34,13 @@ export default function HomePage() {
 function StandardHome() {
   return (
     <>
-      {/* In the kinetic theme the hero plays as one entrance: photo, headline word by word,
-          then the rest in order (.hero-in and --delay, see globals.css). */}
       <div className="hero mx-auto grid max-w-[1180px] gap-12 px-5 pt-14 sm:px-8 lg:grid-cols-12 lg:gap-8 lg:pt-24">
         <div className="lg:col-span-7 lg:pr-6">
           <ProfilePhoto size={160} className="hero-in mb-7 size-24 rounded-[1.75rem] border border-line shadow-xl shadow-black/10 sm:size-28" />
           <p aria-hidden className="only-terminal mb-4 text-sm text-ink-2">
             <span className="text-accent">tanim@chattogram</span>:~$ cat about.txt
           </p>
-          {/* Non-breaking hyphens (U+2011) keep "multi-tenant" and "real-time" on one line. */}
+          {/* U+2011 hyphens so these don't wrap */}
           <AnimatedHeading
             inLayout
             text="I build multi‑tenant backends, real‑time systems and AI agents."

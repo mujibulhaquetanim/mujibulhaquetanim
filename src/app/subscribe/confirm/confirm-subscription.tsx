@@ -5,10 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { confirmSubscription, type FormState } from "@/app/actions";
 
-/*
-  Confirming takes a button press, not just opening the link: mail scanners open every
-  link in an email, and a plain GET would subscribe people who never clicked.
-*/
+// Needs a button press because mail scanners open links.
 export function ConfirmSubscription() {
   const token = useSearchParams().get("token") ?? "";
   const [result, setResult] = useState<FormState | null>(null);

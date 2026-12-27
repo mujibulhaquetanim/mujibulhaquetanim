@@ -62,16 +62,13 @@ const ICONS: [string, IconType][] = [
   ["Tailwind CSS", SiTailwindcss],
 ];
 
-// Each copy scrolls its own width plus the gap, so repeated copies loop seamlessly.
 const COPIES = 3;
 
 type Tip = { name: string; x: number; y: number };
 
 export function TechTile() {
-  // The strip and the tile clip their overflow, so the name is drawn on the body, above the icon.
   const [tip, setTip] = useState<Tip | null>(null);
 
-  // A fixed tooltip would stay behind if the page moved under it.
   useEffect(() => {
     if (!tip) return;
     const hide = () => setTip(null);
@@ -96,7 +93,6 @@ export function TechTile() {
         />
       </h2>
       <span className="sr-only">{ICONS.map(([name]) => name).join(", ")}</span>
-      {/* Mask-based edge fade works on any tile colour, including hover. */}
       <div
         aria-hidden
         className="flex min-w-0 flex-1 overflow-hidden p-2 [--duration:45s] [--gap:2rem] [gap:var(--gap)] [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]"

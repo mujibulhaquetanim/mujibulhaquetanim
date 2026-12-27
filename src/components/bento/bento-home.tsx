@@ -18,7 +18,6 @@ import { site } from "@/content/site";
 
 const HIRE_MAILTO = `mailto:${site.email}?subject=Salam%20Mujibul%20Haque%20Tanim&body=I%20would%20like%20to%20connect%20with%20you!`;
 
-// Staggered entrance, as on the original site.
 function Cell({ delay, className, children }: { delay: number; className: string; children: ReactNode }) {
   return (
     <div className={`bento-in h-full w-full ${className}`} style={{ animationDelay: `${delay}ms` }}>
@@ -27,19 +26,8 @@ function Cell({ delay, className, children }: { delay: number; className: string
   );
 }
 
-/*
-  The original one-screen bento grid. At lg it fills the viewport under the header (3.5rem plus its 1px border):
-    row 1: intro | featured project
-    row 2: GitHub activity | numbers | career path
-    row 3: tech stack | contact
-  A minimum height, not a fixed one, and rows no shorter than their content: on a short
-  window the grid grows and the page scrolls, instead of clipping the bottom row.
-  Only row 2 is flexible. Several fr rows would be scaled from each other's content
-  whenever the grid outgrows the screen, making it taller than needed; so row 1 takes
-  its content height and row 3 grows to 10% of the screen, close to its share in the
-  original 3fr/2fr/0.8fr split. It grows before the grid checks the fit, so a bigger cap
-  pushes a screen whose content just fits (1440x900) into scrolling.
-*/
+// Only row 2 is flexible. With several fr rows the grid ends up taller than it needs to be.
+// Raising the 10% on row 3 makes 1440x900 scroll.
 export function BentoHome() {
   return (
     <div
@@ -50,7 +38,6 @@ export function BentoHome() {
       <SpotlightGrid className="mx-auto grid h-auto max-w-[90rem] auto-rows-auto grid-cols-1 gap-2 px-3 py-2 sm:gap-3 sm:px-4 md:grid-cols-2 lg:min-h-[calc(100dvh-3.5rem-1px)] lg:grid-cols-12 lg:grid-rows-[auto_minmax(min-content,1fr)_minmax(min-content,10dvh)] lg:gap-2 lg:px-4 xl:gap-4">
         <Cell delay={0} className="col-span-full md:col-span-2 lg:col-span-6">
           <div className="tile flex h-full flex-col gap-3 p-4 sm:gap-4 sm:p-5 lg:gap-2 lg:p-4 xl:gap-4 xl:p-6 2xl:gap-6 2xl:p-8 short:gap-2 short:p-4">
-            {/* Status and greeting on the left; a large tilted portrait on the right. */}
             <div className="mt-2 flex items-start justify-between gap-4 lg:mt-1 xl:mt-4 short:mt-1">
               <div className="flex min-w-0 flex-col gap-3 sm:gap-4 lg:gap-2 xl:gap-4 short:gap-2">
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2">

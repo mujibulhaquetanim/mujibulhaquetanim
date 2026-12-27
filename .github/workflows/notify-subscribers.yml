@@ -1,10 +1,5 @@
-# Emails confirmed subscribers about newly published articles once they are live.
-# Netlify doesn't report deploys back to GitHub here, so on each push to main this waits
-# until the live site says it was built from this commit (GET /api/notify), then asks it
-# to announce anything new. The endpoint skips articles it has already announced, so
-# re-runs and pushes without new articles are harmless.
-#
-# Needs the repository secret NOTIFY_SECRET (the same value as the site's env var).
+# Waits for the pushed commit to be live, then emails subscribers about new articles.
+# Needs the NOTIFY_SECRET repo secret (same value as the site's env var).
 name: Notify subscribers
 
 on:
@@ -23,8 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
-      # Netlify's own domain: the public one sits behind Cloudflare, which challenges
-      # requests from GitHub's runners, so they never saw the site's JSON.
+      # Not the public domain: Cloudflare challenges GitHub's runners.
       SITE: https://mujibulhaquetanim.netlify.app
       NOTIFY_SECRET: ${{ secrets.NOTIFY_SECRET }}
       WANT: ${{ github.sha }}

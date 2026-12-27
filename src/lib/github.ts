@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import { site } from "@/content/site";
-// Build workers fetch the calendar too and don't run instrumentation; see the module.
+// build workers skip instrumentation
 import "@/lib/network";
 
 export type Day = { date: string; count: number; level: number };
@@ -14,8 +14,7 @@ export type Activity = {
 const DAY_MS = 86_400_000;
 const isoDay = (d: Date) => d.toISOString().slice(0, 10);
 
-// "TypeError: fetch failed" alone says little; the network reason is in its cause, which
-// is an AggregateError (one error per address tried) when every address fails.
+// fetch errors keep the real reason in cause
 function describe(error: unknown): string {
   if (!(error instanceof Error)) return String(error);
   const parts = (e: unknown): string[] => {
@@ -28,8 +27,7 @@ function describe(error: unknown): string {
   return `${error.name}: ${error.message}${reasons.length ? ` (${reasons.join("; ")})` : ""}`;
 }
 
-// One request to the contributions API; null on any failure, never throws. Failures are
-// logged with their reason, since the page itself only shows a generic fallback.
+// Must not throw, an error inside "use cache" fails the build.
 async function fetchContributions(user: string, range: "all" | "last"): Promise<Day[] | null> {
   const started = Date.now();
   const fail = (reason: string) => {
@@ -49,13 +47,7 @@ async function fetchContributions(user: string, range: "all" | "last"): Promise<
   }
 }
 
-// Full public history, so a streak longer than a year is measured correctly. That
-// response is large and the API (a free community service) sometimes times out on it,
-// so the last year alone is the fallback: enough for the calendar and the total. Both
-// are requested at once (at most one 8 s wait, not two in a row). A full result is
-// cached for a day, a last-year-only one for hours so the streak comes back soon, and a
-// failure for minutes, so the page shows a fallback without hammering the API, and
-// without failing the build.
+// The full history often times out, so last year is requested alongside as a fallback.
 export async function getActivity(user: string): Promise<Activity | null> {
   "use cache";
 
@@ -68,7 +60,7 @@ export async function getActivity(user: string): Promise<Activity | null> {
   if (all) cacheLife("days");
   else cacheLife("hours");
 
-  // The API pads the current year with future dates; "today" is in the profile's time zone.
+  // the API includes future dates
   const today = new Intl.DateTimeFormat("en-CA", { timeZone: site.timeZone }).format(new Date());
   const byDate = new Map(
     contributions.filter((d) => d.date <= today).map((d) => [d.date, d]),
@@ -76,7 +68,6 @@ export async function getActivity(user: string): Promise<Activity | null> {
   const end = new Date(`${today}T00:00:00Z`);
   const countOn = (t: number) => byDate.get(isoDay(new Date(t)))?.count ?? 0;
 
-  // 53 Sunday-first weeks ending today.
   const start = new Date(end.getTime() - 364 * DAY_MS);
   start.setUTCDate(start.getUTCDate() - start.getUTCDay());
   const days: Day[] = [];
@@ -92,7 +83,7 @@ export async function getActivity(user: string): Promise<Activity | null> {
     totalLastYear += countOn(t);
   }
 
-  // Today may simply not have a commit yet, so a streak can end today or yesterday.
+  // no commit yet today doesn't break the streak
   let cursor = end.getTime();
   if (countOn(cursor) === 0) cursor -= DAY_MS;
   let streak = 0;
@@ -102,8 +93,7 @@ export async function getActivity(user: string): Promise<Activity | null> {
     since = isoDay(new Date(cursor));
     cursor -= DAY_MS;
   }
-  // With only the last year, a streak that runs back past the first day of data has an
-  // unknown length; leave it out rather than show a number that's too small.
+  // streak may be longer than the data we have
   const earliest = contributions.reduce((min, d) => (d.date < min ? d.date : min), today);
   if (!all && isoDay(new Date(cursor)) < earliest) {
     streak = 0;

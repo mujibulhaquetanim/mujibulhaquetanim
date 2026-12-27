@@ -1,12 +1,8 @@
-// Career, education and working style. Shown in short form on the home page and in full on /about.
-
 type ExperienceItem = {
-  /** The year it started (a job) or was completed (a degree). */
   year: string;
   title: string;
   detail: string;
   current?: boolean;
-  /** The one-line form for the bento Career path tile. Entries without one stay off the tile. */
   short?: { title: string; detail: string };
 };
 
@@ -121,7 +117,6 @@ export const toolbox = [
   },
 ];
 
-// Bento theme tiles.
 export const stats = [
   { to: 3, suffix: "+", label: "Years of experience" },
   { to: 20, suffix: "+", label: "Projects delivered since 2023" },
@@ -129,7 +124,6 @@ export const stats = [
   { to: 50, suffix: "%", label: "Backend latency cut" },
 ];
 
-// The Career path tile reads the same list, in short form.
 export const milestones = experience.flatMap(({ year, current, short }) =>
   short ? [{ year, current, ...short }] : [],
 );

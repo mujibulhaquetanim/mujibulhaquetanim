@@ -7,13 +7,10 @@ import aatbazar from "../../public/projects/aatbazar.png";
 import shakilPortfolio from "../../public/projects/shakil-portfolio.webp";
 import tinderClone from "../../public/projects/tinderClone.webp";
 
-/** The engineering write-up shown under a project. Facts only: checked against the code or a published article. */
 export type CaseStudy = {
-  /** What happens to one request, in order. */
   flow?: { title: string; intro?: string; steps: string[] };
   decisions: { title: string; text: string }[];
   failures?: { when: string; then: string }[];
-  /** Slugs of published posts about this project. */
   articles?: string[];
 };
 
@@ -26,7 +23,6 @@ export type Project = {
   stack: string[];
   image: StaticImageData;
   imageAlt: string;
-  /** Crop anchor for list thumbnails; tall screenshots read best from the top. */
   imagePosition?: "top" | "center";
   live?: string;
   source?: string;
@@ -288,12 +284,9 @@ export const codeSamples = [
   },
 ];
 
-// Bento home showcase tabs: AI SaaS, multi-tenant e-commerce, real-time systems, a marketplace.
 export const showcase = ["zasmate", "shopmart", "social-matchmaking", "aatbaazar"];
 
-// Old /work/<slug> addresses: a renamed project points at its new page, a removed one at /work.
-// src/proxy.ts redirects these. A next.config redirect for /work/* never runs on Netlify,
-// because the proxy runs first and sends unknown slugs to the 404.
+// Used by src/proxy.ts. next.config redirects don't run for /work/* on Netlify.
 export const movedProjects = new Map([
   ["tinder-clone", "/work/social-matchmaking"],
   ["yumdispatch", "/work"],

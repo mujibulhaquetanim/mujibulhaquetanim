@@ -26,7 +26,6 @@ export async function generateMetadata({ params }: PageProps<"/writing/[slug]">)
       openGraph: { ...base.openGraph, type: "article", publishedTime: post.date, authors: [site.url], tags: post.topics },
     };
   }
-  // A draft page is a placeholder, not an article; keep it out of search results until it ships.
   return { ...base, robots: { index: false, follow: true } };
 }
 
@@ -42,7 +41,6 @@ function articleJsonLd(post: Post) {
         description: post.excerpt,
         url,
         mainEntityOfPage: url,
-        // The site's Open Graph card, the same image social shares get.
         image: new URL(defaultImage.url, site.url).href,
         datePublished: post.date,
         keywords: post.topics.join(", "),
@@ -62,10 +60,6 @@ function articleJsonLd(post: Post) {
   };
 }
 
-/*
-  Articles written here render in full. Articles published elsewhere (post.url) forward
-  there. Drafts get an in-progress page, so every card on /writing opens something.
-*/
 export default async function PostPage({ params }: PageProps<"/writing/[slug]">) {
   const { slug } = await params;
   const post = getPost(slug);

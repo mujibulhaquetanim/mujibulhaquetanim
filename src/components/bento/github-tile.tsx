@@ -2,7 +2,6 @@ import { LuArrowUpRight } from "react-icons/lu";
 import { getActivity } from "@/lib/github";
 import { site } from "@/content/site";
 
-// Contribution levels 0-4; colours and cell styles are .gh-cell in globals.css.
 const LEVELS = [0, 1, 2, 3, 4];
 const level = (n: number) => Math.min(Math.max(n, 0), 4);
 
@@ -21,7 +20,6 @@ export async function GithubTile() {
   const activity = await getActivity(site.githubUser);
   const profile = `https://github.com/${site.githubUser}`;
   const busiest = activity?.weeks.flat().reduce((best, d) => (d.count > best.count ? d : best));
-  // Only mention the streak once it's long enough to mean something.
   const streak = activity && activity.streak.days >= 7 ? activity.streak.days : 0;
 
   return (
@@ -32,7 +30,6 @@ export async function GithubTile() {
       <div className="mb-3 flex items-start justify-between gap-3">
         <h2 className="min-w-0 text-base font-bold leading-tight text-white xl:text-lg">GitHub activity</h2>
         <div className="flex shrink-0 items-center gap-3">
-          {/* The legend only means something next to a calendar; the failure note below explains itself. */}
           <div className={`hidden items-center gap-1 text-[11px] text-slate-300 ${activity ? "sm:flex" : ""}`} aria-hidden>
             <span>Less</span>
             {LEVELS.map((l) => (
@@ -55,7 +52,6 @@ export async function GithubTile() {
         </div>
       </div>
 
-      {/* The year in three figures, above the calendar they summarise. */}
       {activity && (
         <dl className="mb-3 grid grid-cols-3 gap-2 short:mb-2">
           {[
@@ -81,7 +77,7 @@ export async function GithubTile() {
 
       {activity ? (
         <div className="mt-auto min-h-0 overflow-x-auto py-0.5 [direction:rtl]">
-          {/* rtl keeps the most recent weeks in view when the calendar is wider than the tile */}
+          {/* rtl so the latest weeks stay visible when it overflows */}
           <div
             role="img"
             aria-label={`Contribution calendar: ${plural(activity.totalLastYear)} in the last year`}

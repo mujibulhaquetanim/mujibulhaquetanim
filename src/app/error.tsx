@@ -4,7 +4,6 @@ import { useEffect } from "react";
 import Link from "next/link";
 import { site } from "@/content/site";
 
-// Unexpected runtime errors in any page: say so plainly and offer a retry.
 export default function Error({ error, retry }: { error: unknown; retry: () => void }) {
   useEffect(() => {
     console.error(error);

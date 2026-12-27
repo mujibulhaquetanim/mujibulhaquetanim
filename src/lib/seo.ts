@@ -10,11 +10,7 @@ export const defaultImage: OgImage = {
   alt: `${site.name}, ${site.role}`,
 };
 
-/*
-  Next.js replaces nested metadata objects (openGraph, twitter) per segment instead of
-  merging them, so every page builds its complete set here. Without a title the page
-  keeps the root default ("Name, Role").
-*/
+// Next replaces openGraph/twitter per segment instead of merging, so each page sets all of it.
 export function pageMetadata({
   title,
   description,
@@ -27,7 +23,6 @@ export function pageMetadata({
   image?: OgImage;
 }): Metadata {
   const fullTitle = title ? `${title} | ${site.name}` : `${site.name}, ${site.role}`;
-  // The root opengraph-image only attaches to "/", so other pages point at it explicitly.
   const images = { images: [image ?? defaultImage] };
   return {
     ...(title && { title }),
@@ -82,7 +77,6 @@ const person = {
   ],
 };
 
-// Site-wide structured data: who the site is about, and the site itself.
 export const siteJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -99,7 +93,6 @@ export const siteJsonLd = {
   ],
 };
 
-// The home page is a profile page about one person; Google can show it as such in results.
 export const profilePageJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
@@ -111,5 +104,5 @@ export const profilePageJsonLd = {
   mainEntity: person,
 };
 
-// JSON for a <script type="application/ld+json">; "<" is escaped so it can never close the tag.
+// escape < so it can't close the script tag
 export const jsonLd = (data: unknown) => JSON.stringify(data).replace(/</g, "\\u003c");

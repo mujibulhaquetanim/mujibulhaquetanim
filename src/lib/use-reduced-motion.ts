@@ -5,11 +5,8 @@ import { useReducedMotion } from "motion/react";
 
 const noop = () => () => {};
 
-/*
-  motion's useReducedMotion reads the media query on the first client render, so markup
-  that depends on it differs from the server's and breaks hydration. This reports false
-  until hydration is done, then the real preference.
-*/
+// motion's useReducedMotion differs between server and first client render.
+// This one stays false until hydrated.
 export function useHydratedReducedMotion() {
   const reduce = useReducedMotion();
   const hydrated = useSyncExternalStore(

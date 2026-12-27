@@ -3,12 +3,7 @@ import type { CSSProperties } from "react";
 import { LuArrowUpRight } from "react-icons/lu";
 import { milestones } from "@/content/profile";
 
-/*
-  The rail draws down and the milestones slide in with CSS animations, not motion's
-  whileInView: that one server-renders the list at opacity 0, so it stayed invisible
-  until JavaScript ran (or for good, if it failed), and it moved regardless of the
-  reduced-motion setting. The global reduced-motion rule ends these instantly.
-*/
+// CSS animations here: whileInView server-renders the list at opacity 0.
 export function CareerTile() {
   return (
     <Link href="/about" className="tile tile-link group flex h-full flex-col overflow-hidden p-3 xl:p-4">

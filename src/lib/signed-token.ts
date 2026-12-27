@@ -1,11 +1,7 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "node:crypto";
 
-/*
-  Short signed tokens for links in emails (double opt-in confirmation). Stateless: the
-  email, purpose and expiry are inside the token, and the HMAC proves we issued it.
-  SUBSCRIBE_SECRET must be a long random string; without it no token is issued or accepted.
-*/
+// Stateless: the email and expiry are in the token, signed with SUBSCRIBE_SECRET.
 type Payload = { email: string; purpose: "subscribe"; exp: number };
 
 const secret = () => {

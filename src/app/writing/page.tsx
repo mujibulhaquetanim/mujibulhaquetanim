@@ -29,8 +29,6 @@ export default function WritingPage() {
 
       <div className="mx-auto max-w-[1180px] px-5 pt-14 sm:px-8">
         <ul className="max-w-[760px] border-t border-line">
-          {/* Every card opens something: published pieces go to the article, drafts to their
-              in-progress page. */}
           {[...published, ...drafts].map((post) => {
             const external = post.status === "published" && post.url;
             const body = (
