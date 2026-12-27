@@ -1,5 +1,5 @@
 # Decap CMS: edits content files in this repo through GitHub. Every save is a commit
-# to main, and Netlify redeploys the site. Setup steps are in CLAUDE.md ("CMS").
+# to main, and Netlify redeploys the site.
 backend:
   name: github
   repo: mujibulhaquetanim/mujibulhaquetanim
